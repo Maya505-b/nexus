@@ -15,7 +15,7 @@ RUN rm -rf /usr/share/nginx/html/*
 # Copier ton site (index.html, style.css, script.js) dans le conteneur
 COPY ./ /usr/share/nginx/html/
 
-# Exposer le port 80
+# Exposer le port 1
 EXPOSE 80
 EOF
 
@@ -30,7 +30,7 @@ if [ "$(sudo docker ps -a -q -f name=$CONTAINER_NAME)" ]; then
 fi
 
 # Lancer le conteneur
-sudo docker run -d -p 8080:80 --name $CONTAINER_NAME $IMAGE_NAME
+sudo docker run -d -p 8082:80 --name $CONTAINER_NAME $IMAGE_NAME
 
-echo "Site lancé sur http://localhost:8080 ✅"
+echo "Site lancé sur http://localhost:8082 ✅"
 
